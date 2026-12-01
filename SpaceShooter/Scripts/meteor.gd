@@ -1,8 +1,16 @@
 extends Area2D
 
 var speed: int
+var min_speed: int = 300
+var max_speed: int = 600
+
 var rotation_speed: int
+var min_rotation: int = 60
+var max_rotation: int = 120
+@onready var meteors: Node2D = $Meteors
+
 var direction_x: float
+var direction_y: float
 signal collision
 var colors: Array[Color] = [Color.RED, Color.BLUE, Color.DARK_GREEN, Color.ORANGE]
 
@@ -15,25 +23,29 @@ func _ready():
 	$Sprite2D.texture = load(path)
 	
 	# gets width of screen, then uses a random number generator to make a random location
-	var width = get_viewport().get_visible_rect().size[0]
-	var random_x = randi_range(0,width)
-	var random_y = randi_range(-150,-50)
+	var width = (get_viewport().get_visible_rect().size[0] + 25)
+	var height = get_viewport().get_visible_rect().size[1]
+	var random_x = randi_range(width, width + 75)
+	var random_y = randi_range(0, height)
 	position = Vector2(random_x, random_y)
 
 	# speed, rotation, and direction
-	speed = randi_range(200, 500)
-	direction_x = randf_range(-1, 1)
-	rotation_speed = randi_range(40, 100)
+	speed = randi_range(min_speed, max_speed)
+	direction_x = randf_range(-2, -0.75)
+	rotation_speed = randi_range(min_rotation, max_rotation)
+	direction_y = randf_range(-0.75, 0.75)
 
 func _process(delta):
-	position += Vector2(direction_x, 1.0) * speed * delta
+	if position.x < -100:
+		queue_free()
+	position += Vector2(direction_x, direction_y) * speed * delta
 	rotation_degrees += rotation_speed * delta
 
 #when body is entered, send the signal "collision" to level
 func _on_body_entered(_body) -> void:
 	if Global.can_collide:
 		collision.emit()
-	queue_free()
+	_kill(self)
 
 func _on_area_entered(area: Area2D) -> void:
 	if !area.is_in_group("laser"):

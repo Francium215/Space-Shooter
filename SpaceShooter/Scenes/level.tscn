@@ -225,7 +225,7 @@ position = Vector2(640, 780)
 shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="MeteorTimer" type="Timer" parent="." unique_id=108715644]
-wait_time = 0.25
+wait_time = 0.2
 autostart = true
 
 [node name="Meteors" type="Node2D" parent="." unique_id=1539752043]

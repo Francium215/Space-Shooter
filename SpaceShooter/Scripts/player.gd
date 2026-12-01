@@ -36,7 +36,7 @@ func _process(_delta: float) -> void:
 			$PlayerImage.texture = load(orange)
 			color = "orange"
 	
-	if Input.is_action_just_pressed("shoot") and can_shoot:
+	if Input.is_action_pressed("shoot") and can_shoot:
 		laser.emit($LaserStartPos.global_position, color)
 		can_shoot = false
 		$LaserTimer.start()
