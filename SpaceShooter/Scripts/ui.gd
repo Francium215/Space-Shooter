@@ -1,8 +1,8 @@
 extends CanvasLayer
 
 static var health_image = load('res://SpaceShooter/graphics/lives/playerLife1_red.png')
-static var shield_image = load("res://SpaceShooter/graphics/powerupBlue_shield.png")
-static var shoot_speed_image = load("res://SpaceShooter/graphics/powerupYellow_bolt.png")
+static var shield_image = load("res://SpaceShooter/graphics/other/powerupBlue_shield.png")
+static var shoot_speed_image = load("res://SpaceShooter/graphics/other/powerupYellow_bolt.png")
 
 var time_elapsed := 0
 

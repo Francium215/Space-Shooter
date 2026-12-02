@@ -13,8 +13,6 @@ func _process(_delta: float) -> void:
 	get_tree().call_group('ui', "update_meteors_broken")
 	if Global.broken_meteors >= broken_meteors_objective:
 		objective_reached()
-	
-	
 
 func objective_reached():
 	get_tree().call_deferred("change_scene_to_file", "res://SpaceShooter/Scenes/UI_Menus/win_screen.tscn")
@@ -22,7 +20,6 @@ func objective_reached():
 func _ready():
 	Global.broken_meteors = 0
 	get_tree().call_group('ui', 'set_health', health)
-	
 	# stars
 	var size := get_viewport().get_visible_rect().size
 	var rng := RandomNumberGenerator.new()

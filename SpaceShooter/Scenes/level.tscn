@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://bvngq5tlj2l7s" path="res://SpaceShooter/Scenes/UI_Menus/ui.tscn" id="6_0f350"]
 [ext_resource type="AudioStream" uid="uid://dp8jjhoq6gmp0" path="res://SpaceShooter/audio/Sauropod Spotting - Kevin MacLeod (192k).mp3" id="7_8c0lf"]
 [ext_resource type="Script" uid="uid://c8kfaxvejtbrb" path="res://SpaceShooter/Scripts/powerup_spawner.gd" id="8_bvt00"]
+[ext_resource type="PackedScene" uid="uid://c5drtlwcyqmap" path="res://SpaceShooter/Scenes/pause_menu.tscn" id="9_8rtdp"]
+[ext_resource type="Script" uid="uid://oio8bwmf5mup" path="res://SpaceShooter/Scripts/fps_label.gd" id="10_20262"]
+[ext_resource type="FontFile" uid="uid://b5clxslkw3m7e" path="res://SpaceShooter/graphics/font/kenvector_future.ttf" id="10_ennn6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -233,6 +236,15 @@ autostart = true
 [node name="Lasers" type="Node2D" parent="." unique_id=719853009]
 
 [node name="UI" parent="." unique_id=1695655024 instance=ExtResource("6_0f350")]
+
+[node name="PauseMenu" parent="UI" unique_id=90539960 instance=ExtResource("9_8rtdp")]
+
+[node name="FPS" type="Label" parent="UI" unique_id=1929251644]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("10_ennn6")
+theme_override_font_sizes/font_size = 20
+script = ExtResource("10_20262")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=749478590]
 stream = ExtResource("7_8c0lf")

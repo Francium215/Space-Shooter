@@ -7,7 +7,8 @@ var max_speed: int = 600
 var rotation_speed: int
 var min_rotation: int = 60
 var max_rotation: int = 120
-@onready var meteors: Node2D = $Meteors
+#@onready var meteors: Node2D = $Meteors
+# code above was causing problems, i dont think it needed to exist? will update when needed
 
 var direction_x: float
 var direction_y: float

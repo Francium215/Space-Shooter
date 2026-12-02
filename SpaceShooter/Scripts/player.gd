@@ -49,7 +49,7 @@ func _process(_delta: float) -> void:
 
 func play_collision_sound():
 	how_much_damage += 1
-	var damage_texture: String = "res://SpaceShooter/graphics/playerShip1_damage" + str(how_much_damage) + ".png"
+	var damage_texture: String = "res://SpaceShooter/graphics/other/playerShip1_damage" + str(how_much_damage) + ".png"
 	if how_much_damage >= 4:
 		return
 	$Damage.texture = load(damage_texture)
