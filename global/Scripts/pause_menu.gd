@@ -30,3 +30,7 @@ func _on_restart_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+func _on_main_menu_pressed() -> void:
+	toggle_pause()
+	get_tree().change_scene_to_file("res://global/Scenes/start_screen.tscn")

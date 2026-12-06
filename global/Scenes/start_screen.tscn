@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vr81d2is4mto"]
 
-[ext_resource type="Script" uid="uid://dgylcmqyjlrqx" path="res://SpaceShooter/Scripts/start_screen.gd" id="1_g8a7y"]
+[ext_resource type="Script" uid="uid://dgylcmqyjlrqx" path="res://global/Scripts/start_screen.gd" id="1_g8a7y"]
 [ext_resource type="FontFile" uid="uid://b5clxslkw3m7e" path="res://SpaceShooter/graphics/font/kenvector_future.ttf" id="2_os2u8"]
 
 [node name="Start_screen" type="Control" unique_id=232372001]
@@ -39,10 +39,15 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 100
 text = "Main Menu"
 
-[node name="Button" type="Button" parent="Panel/CenterContainer/VBoxContainer" unique_id=1683567040]
+[node name="Shooter" type="Button" parent="Panel/CenterContainer/VBoxContainer" unique_id=1683567040]
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "Start Space Shooter"
+
+[node name="Platformer" type="Button" parent="Panel/CenterContainer/VBoxContainer" unique_id=1897668888]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Start Platformer"
 
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=655966673]
 layout_mode = 0
@@ -57,5 +62,7 @@ theme_override_fonts/font = ExtResource("2_os2u8")
 theme_override_font_sizes/font_size = 25
 text = "Close Game"
 
-[connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Shooter" to="." method="_on_shooter_pressed"]
+[connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Platformer" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Platformer" to="." method="_on_platformer_pressed"]
 [connection signal="pressed" from="MarginContainer2/CloseGame" to="." method="_on_close_game_pressed"]

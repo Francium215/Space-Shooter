@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cvipm13hak4fq"]
+
+[ext_resource type="FontFile" uid="uid://b5clxslkw3m7e" path="res://SpaceShooter/graphics/font/kenvector_future.ttf" id="1_5m7jy"]
+[ext_resource type="Script" uid="uid://oio8bwmf5mup" path="res://global/Scripts/fps_label.gd" id="2_ymlxb"]
+
+[node name="FPS" type="Label" unique_id=681771128]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("1_5m7jy")
+theme_override_font_sizes/font_size = 20
+script = ExtResource("2_ymlxb")

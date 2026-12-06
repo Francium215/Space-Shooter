@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d1iv4e8yo76en"]
 
 [ext_resource type="Script" uid="uid://c517yica4q4cm" path="res://SpaceShooter/Scripts/powerups.gd" id="1_y2vg5"]
-[ext_resource type="Texture2D" uid="uid://c0bdj3higf2yq" path="res://SpaceShooter/graphics/powerupYellow_bolt.png" id="2_turlh"]
+[ext_resource type="Texture2D" uid="uid://dscawkf4vxrod" path="res://SpaceShooter/graphics/other/powerupYellow_bolt.png" id="2_gb0ex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(33, 33)
@@ -10,9 +10,9 @@ size = Vector2(33, 33)
 script = ExtResource("1_y2vg5")
 power = 1
 
-[node name="PowerupBlueBolt" type="Sprite2D" parent="." unique_id=1020286156]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1020286156]
 texture_filter = 1
-texture = ExtResource("2_turlh")
+texture = ExtResource("2_gb0ex")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2056877914]
 
