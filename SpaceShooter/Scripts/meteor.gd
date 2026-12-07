@@ -49,9 +49,10 @@ func _on_body_entered(_body) -> void:
 	_kill(self)
 
 func _on_area_entered(area: Area2D) -> void:
+	if area.name == "Shockwave":
+		_kill(self)
 	if !area.is_in_group("laser"):
 		return
-	
 	if area.color == Laser.Colors.Red and $Sprite2D.material.get_shader_parameter("outline_color") == Color.RED:
 		_kill(area)
 	elif area.color == Laser.Colors.Blue and $Sprite2D.material.get_shader_parameter("outline_color") == Color.BLUE:

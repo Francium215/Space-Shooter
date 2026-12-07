@@ -6,6 +6,10 @@ var blue: String = "res://SpaceShooter/graphics/ship/playerShip1_blue.png"
 var red: String = "res://SpaceShooter/graphics/ship/playerShip1_red.png"
 var green: String = "res://SpaceShooter/graphics/ship/playerShip1_green.png"
 var orange: String = "res://SpaceShooter/graphics/ship/playerShip1_orange.png"
+@onready var shockwave_collision: CollisionShape2D = $Shockwave/ShockwaveCollision
+@onready var animation_player: AnimationPlayer = $Shockwave/AnimationPlayer
+@onready var shockwave: Area2D = $Shockwave
+
 
 var how_much_damage: int = 1
 var color: String = "red"
@@ -15,6 +19,8 @@ var powerup_uptime: int = 5
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	position = Vector2(500,500)
+	shockwave.visible = false
+	shockwave_collision.disabled = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -67,3 +73,10 @@ func powerup(type):
 		Global.can_collide = false
 		await get_tree().create_timer(powerup_uptime).timeout
 		Global.can_collide = true
+	if type == "shockwave":
+		shockwave.visible = true
+		shockwave_collision.disabled = false
+		animation_player.play("Shockwave")
+		await get_tree().create_timer(2).timeout
+		shockwave.visible = false
+		shockwave_collision.disabled = true

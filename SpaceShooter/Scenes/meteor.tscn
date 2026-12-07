@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://caoxo6n7tigpv" path="res://SpaceShooter/Scripts/meteor.gd" id="1_jbrof"]
 [ext_resource type="Shader" uid="uid://b4740qhsuteaa" path="res://SpaceShooter/Shaders/meteor.gdshader" id="2_ndi7x"]
-[ext_resource type="AudioStream" uid="uid://dbv03wqf4memw" path="res://SpaceShooter/audio/sfx_zap.ogg" id="3_xy4tp"]
+[ext_resource type="AudioStream" uid="uid://d1hb0wu50y55b" path="res://SpaceShooter/audio/MeteorExplode.wav" id="3_5hsr8"]
 [ext_resource type="Script" uid="uid://bo0abrilsqgep" path="res://SpaceShooter/Scripts/explosion_sound.gd" id="4_5hsr8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bgiwl"]
@@ -27,8 +27,9 @@ material = SubResource("ShaderMaterial_bgiwl")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1804786471]
 shape = SubResource("CircleShape2D_g4v7s")
 
-[node name="ExplosionSound" type="AudioStreamPlayer" parent="." unique_id=1476928405]
-stream = ExtResource("3_xy4tp")
+[node name="ExplosionSound" type="AudioStreamPlayer" parent="." unique_id=1476928405 groups=["meteor"]]
+stream = ExtResource("3_5hsr8")
+bus = &"SFX"
 script = ExtResource("4_5hsr8")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

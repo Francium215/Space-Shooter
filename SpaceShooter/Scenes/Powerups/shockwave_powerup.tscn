@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b6uj4vy52mv83"]
+
+[ext_resource type="Script" uid="uid://c517yica4q4cm" path="res://SpaceShooter/Scripts/powerups.gd" id="1_kt6f5"]
+[ext_resource type="Texture2D" uid="uid://8aqy3vhegh02" path="res://SpaceShooter/graphics/star/star3.png" id="2_tgykd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(28, 27)
+
+[node name="Shockwave_powerup" type="Node2D" unique_id=1874730617]
+script = ExtResource("1_kt6f5")
+power = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1559305871]
+texture = ExtResource("2_tgykd")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=983357240]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1055597471]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
