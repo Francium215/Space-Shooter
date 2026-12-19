@@ -12,7 +12,7 @@ var orange: String = "res://SpaceShooter/graphics/ship/playerShip1_orange.png"
 
 
 var how_much_damage: int = 1
-var color: String = "red"
+var color: String = "blue"
 signal laser(pos, color)
 var powerup_uptime: int = 5
 
@@ -30,17 +30,17 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("change_color"):
 		if Input.is_key_pressed(KEY_LEFT):
-			$PlayerImage.texture = load(blue)
-			color = "blue"
-		if Input.is_key_pressed(KEY_DOWN):
 			$PlayerImage.texture = load(red)
 			color = "red"
+		if Input.is_key_pressed(KEY_DOWN):
+			$PlayerImage.texture = load(blue)
+			color = "blue"
 		if Input.is_key_pressed(KEY_RIGHT):
-			$PlayerImage.texture = load(green)
-			color = "green"
-		if Input.is_key_pressed(KEY_UP):
 			$PlayerImage.texture = load(orange)
 			color = "orange"
+		if Input.is_key_pressed(KEY_UP):
+			$PlayerImage.texture = load(green)
+			color = "green"
 	
 	if Input.is_action_pressed("shoot") and can_shoot:
 		laser.emit($LaserStartPos.global_position, color)

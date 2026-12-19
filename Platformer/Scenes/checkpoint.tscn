@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://lt53m35vs4lv"]
+
+[ext_resource type="Texture2D" uid="uid://c2mnq8qa1gwm0" path="res://Platformer/Assets/Graphics/Checkpoint (Flag Idle)(64x64).png" id="1_cmoiv"]
+[ext_resource type="Script" uid="uid://c2t5u3w0uha31" path="res://Platformer/Scripts/checkpoint.gd" id="1_tu34t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(26, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tu34t"]
+atlas = ExtResource("1_cmoiv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yq0iq"]
+atlas = ExtResource("1_cmoiv")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfow6"]
+atlas = ExtResource("1_cmoiv")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ayth"]
+atlas = ExtResource("1_cmoiv")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkewa"]
+atlas = ExtResource("1_cmoiv")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gc00"]
+atlas = ExtResource("1_cmoiv")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbg2o"]
+atlas = ExtResource("1_cmoiv")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5ebq"]
+atlas = ExtResource("1_cmoiv")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obf3r"]
+atlas = ExtResource("1_cmoiv")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jctqk"]
+atlas = ExtResource("1_cmoiv")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tu34t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yq0iq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfow6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ayth")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkewa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gc00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rbg2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5ebq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obf3r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jctqk")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 20.0
+}]
+
+[node name="Checkpoint" type="Area2D" unique_id=145307415]
+script = ExtResource("1_tu34t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1952462649]
+position = Vector2(2, 9.5)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=196425766]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.1930868
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

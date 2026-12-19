@@ -44,11 +44,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "Start Space Shooter"
 
-[node name="Platformer" type="Button" parent="Panel/CenterContainer/VBoxContainer" unique_id=1897668888]
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "Start Platformer"
-
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=655966673]
 layout_mode = 0
 offset_right = 40.0
@@ -63,6 +58,4 @@ theme_override_font_sizes/font_size = 25
 text = "Close Game"
 
 [connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Shooter" to="." method="_on_shooter_pressed"]
-[connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Platformer" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Platformer" to="." method="_on_platformer_pressed"]
 [connection signal="pressed" from="MarginContainer2/CloseGame" to="." method="_on_close_game_pressed"]
