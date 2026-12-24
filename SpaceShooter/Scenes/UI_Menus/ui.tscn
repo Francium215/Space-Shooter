@@ -26,7 +26,7 @@ size_flags_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_txwja")
 theme_override_font_sizes/font_size = 40
-text = "0"
+text = "Time: 0"
 horizontal_alignment = 1
 
 [node name="Meteors_Killed" type="Label" parent="Score/VBoxContainer" unique_id=496532084]

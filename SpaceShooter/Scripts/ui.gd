@@ -31,7 +31,7 @@ func create_ui_elements(type, parent):
 
 func _on_score_timer_timeout() -> void:
 	time_elapsed += 1
-	$Score/VBoxContainer/Label.text = str(time_elapsed)
+	$Score/VBoxContainer/Label.text = "Time:" + str(time_elapsed)
 	Global.score = time_elapsed
 
 func update_meteors_broken():

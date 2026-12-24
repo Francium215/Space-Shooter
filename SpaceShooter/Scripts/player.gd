@@ -2,10 +2,10 @@ extends CharacterBody2D
 
 @export var speed: int = 40000
 var can_shoot: bool = true
-var blue: String = "res://SpaceShooter/graphics/ship/playerShip1_blue.png"
-var red: String = "res://SpaceShooter/graphics/ship/playerShip1_red.png"
-var green: String = "res://SpaceShooter/graphics/ship/playerShip1_green.png"
-var orange: String = "res://SpaceShooter/graphics/ship/playerShip1_orange.png"
+var blue_player: String = "res://SpaceShooter/graphics/ship/playerShip1_blue.png"
+var red_player: String = "res://SpaceShooter/graphics/ship/playerShip1_red.png"
+var green_player: String = "res://SpaceShooter/graphics/ship/playerShip1_green.png"
+var orange_player: String = "res://SpaceShooter/graphics/ship/playerShip1_orange.png"
 @onready var shockwave_collision: CollisionShape2D = $Shockwave/ShockwaveCollision
 @onready var animation_player: AnimationPlayer = $Shockwave/AnimationPlayer
 @onready var shockwave: Area2D = $Shockwave
@@ -30,16 +30,16 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("change_color"):
 		if Input.is_key_pressed(KEY_LEFT):
-			$PlayerImage.texture = load(red)
+			$PlayerImage.texture = load(red_player)
 			color = "red"
 		if Input.is_key_pressed(KEY_DOWN):
-			$PlayerImage.texture = load(blue)
+			$PlayerImage.texture = load(blue_player)
 			color = "blue"
 		if Input.is_key_pressed(KEY_RIGHT):
-			$PlayerImage.texture = load(orange)
+			$PlayerImage.texture = load(orange_player)
 			color = "orange"
 		if Input.is_key_pressed(KEY_UP):
-			$PlayerImage.texture = load(green)
+			$PlayerImage.texture = load(green_player)
 			color = "green"
 	
 	if Input.is_action_pressed("shoot") and can_shoot:

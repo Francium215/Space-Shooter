@@ -6,7 +6,7 @@ var blue_laser: PackedScene = load("res://SpaceShooter/Scenes/Player/blue_laser.
 var green_laser: PackedScene = load("res://SpaceShooter/Scenes/Player/green_laser.tscn")
 var orange_laser: PackedScene = load("res://SpaceShooter/Scenes/Player/orange_laser.tscn")
 
-@export var broken_meteors_objective: int = 50
+@export var broken_meteors_objective: int = 5
 var health: int = 3
 
 func _process(_delta: float) -> void:
