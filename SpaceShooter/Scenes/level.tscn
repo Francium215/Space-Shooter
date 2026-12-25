@@ -70,120 +70,140 @@ metadata/_edit_lock_ = true
 [node name="Stars" type="Node2D" parent="." unique_id=2032502404]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Stars" unique_id=985370726]
+position = Vector2(281, 380)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Stars" unique_id=950658748]
+position = Vector2(364, 107)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Stars" unique_id=1996281136]
+position = Vector2(170, 92)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="Stars" unique_id=538075851]
+position = Vector2(520, 380)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="Stars" unique_id=1364817504]
+position = Vector2(125, 534)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="Stars" unique_id=1343873411]
+position = Vector2(74, 286)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="Stars" unique_id=264604470]
+position = Vector2(417, 587)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D8" type="AnimatedSprite2D" parent="Stars" unique_id=981359899]
+position = Vector2(762, 598)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D9" type="AnimatedSprite2D" parent="Stars" unique_id=1921665812]
+position = Vector2(815, 286)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D10" type="AnimatedSprite2D" parent="Stars" unique_id=929828292]
+position = Vector2(869, 72)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D11" type="AnimatedSprite2D" parent="Stars" unique_id=1259859575]
+position = Vector2(631, 209)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D12" type="AnimatedSprite2D" parent="Stars" unique_id=834864552]
+position = Vector2(967, 520)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D13" type="AnimatedSprite2D" parent="Stars" unique_id=1160089265]
+position = Vector2(1099, 310)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D14" type="AnimatedSprite2D" parent="Stars" unique_id=802011963]
+position = Vector2(247, 635)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D15" type="AnimatedSprite2D" parent="Stars" unique_id=1818291521]
+position = Vector2(1251, 21)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D16" type="AnimatedSprite2D" parent="Stars" unique_id=823400028]
+position = Vector2(1058, 84)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D17" type="AnimatedSprite2D" parent="Stars" unique_id=2130499565]
+position = Vector2(240, 205)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D18" type="AnimatedSprite2D" parent="Stars" unique_id=1153110537]
+position = Vector2(1232, 579)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D19" type="AnimatedSprite2D" parent="Stars" unique_id=436182818]
+position = Vector2(600, 633)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3
 frame_progress = 0.9151784
 
 [node name="AnimatedSprite2D20" type="AnimatedSprite2D" parent="Stars" unique_id=585990361]
+position = Vector2(47, 136)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame = 3

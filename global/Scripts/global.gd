@@ -7,3 +7,8 @@ var broken_meteors: int = 0
 
 #can be shield or shoot_speed
 var what_powerup: String
+
+var objective_type: String
+
+
+var meteor_type: Array = []

@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dg2iwbh3i1rie"]
+
+[ext_resource type="Script" uid="uid://b12bql7cvk5o8" path="res://SpaceShooter/Scripts/level_selector.gd" id="1_p5u0p"]
+
+[node name="LevelSelector" type="Control" unique_id=546167364]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p5u0p")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1281671101]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 1, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=435210077]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1515902985]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1291504303]
+layout_mode = 2
+
+[node name="BlueMeteors" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1793524496]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "BlueMeteors"
+
+[node name="RedMeteors" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=844888701]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "RedMeteors"
+
+[node name="GreenMeteors" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1528452267]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "GreenMeteors"
+
+[node name="OrangeMeteors" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=179934319]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "OrangeMeteors"
+
+[node name="AllMeteors" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=754578728]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "AllMeteors"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1409781376]
+layout_mode = 2
+
+[node name="TimerBlue" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=933697802]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "TimerBlue"
+
+[node name="TimerRed" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=564052275]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "TimerRed"
+
+[node name="TimerGreen" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1505293591]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "TimerGreen"
+
+[node name="TimerOrange" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=261898547]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "TimerOrange"
+
+[node name="TimerAll" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=430282474]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "TimerAll"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/BlueMeteors" to="." method="_on_blue_meteors_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/RedMeteors" to="." method="_on_red_meteors_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/GreenMeteors" to="." method="_on_green_meteors_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/OrangeMeteors" to="." method="_on_orange_meteors_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/AllMeteors" to="." method="_on_all_meteors_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/TimerBlue" to="." method="_on_timer_blue_pressed"]

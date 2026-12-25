@@ -7,6 +7,8 @@ var max_speed: int = 600
 var rotation_speed: int
 var min_rotation: int = 60
 var max_rotation: int = 120
+
+var meteor_color
 #@onready var meteors: Node2D = $Meteors
 # code above was causing problems, i dont think it needed to exist? will update when needed
 
@@ -16,7 +18,17 @@ signal collision
 var colors: Array[Color] = [Color.RED, Color.BLUE, Color.DARK_GREEN, Color.ORANGE]
 
 func _ready():
-	var meteor_color = randi_range(0,3)
+	if "Blue" in Global.meteor_type and Global.meteor_type.size() == 1:
+		meteor_color = 1
+	if "Red" in Global.meteor_type and Global.meteor_type.size() == 1:
+		meteor_color = 0
+	if "Green" in Global.meteor_type and Global.meteor_type.size() == 1:
+		meteor_color = 2
+	if "Orange" in Global.meteor_type and Global.meteor_type.size() == 1:
+		meteor_color = 3
+	if "All" in Global.meteor_type and Global.meteor_type.size() == 1:
+		meteor_color = randi_range(0,3)
+	
 	$Sprite2D.material.set_shader_parameter('outline_color', colors[meteor_color])
 	
 	# randomizing the texture

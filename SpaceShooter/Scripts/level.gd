@@ -7,11 +7,14 @@ var green_laser: PackedScene = load("res://SpaceShooter/Scenes/Player/green_lase
 var orange_laser: PackedScene = load("res://SpaceShooter/Scenes/Player/orange_laser.tscn")
 
 @export var broken_meteors_objective: int = 5
+var time_objective: int = 5
 var health: int = 3
 
 func _process(_delta: float) -> void:
 	get_tree().call_group('ui', "update_meteors_broken")
-	if Global.broken_meteors >= broken_meteors_objective:
+	if Global.broken_meteors >= broken_meteors_objective and Global.objective_type == "All Meteors Destroyed!":
+		objective_reached()
+	if Global.score >= time_objective and Global.objective_type == "You Survived!":
 		objective_reached()
 
 func objective_reached():
@@ -20,19 +23,6 @@ func objective_reached():
 func _ready():
 	Global.broken_meteors = 0
 	get_tree().call_group('ui', 'set_health', health)
-	# stars
-	var size := get_viewport().get_visible_rect().size
-	var rng := RandomNumberGenerator.new()
-	for star in $Stars.get_children():
-		var random_x = rng.randi_range(0, int(size.x))
-		var random_y = rng.randi_range(0, int(size.y))
-		star.position = Vector2(random_x, random_y)
-		
-		# scale
-		var random_scale = rng.randf_range(1, 2)
-		star.scale = Vector2(random_scale, random_scale)
-		# animation speed
-		star.speed_scale = rng.randf_range(0.6, 1.4)
 
 func _on_meteor_timer_timeout() -> void:
 	# spawning meteor and adding it as a child
