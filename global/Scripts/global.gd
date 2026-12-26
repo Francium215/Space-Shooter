@@ -12,3 +12,5 @@ var objective_type: String
 
 
 var meteor_type: Array = []
+
+var time_objective: int

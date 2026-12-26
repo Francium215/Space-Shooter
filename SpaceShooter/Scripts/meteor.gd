@@ -9,25 +9,14 @@ var min_rotation: int = 60
 var max_rotation: int = 120
 
 var meteor_color
-#@onready var meteors: Node2D = $Meteors
-# code above was causing problems, i dont think it needed to exist? will update when needed
 
 var direction_x: float
 var direction_y: float
 signal collision
-var colors: Array[Color] = [Color.RED, Color.BLUE, Color.DARK_GREEN, Color.ORANGE]
+var colors: Array[Color] = [Color.RED, Color.BLUE, Color.DARK_GREEN, Color.DARK_GOLDENROD, Color.TRANSPARENT]
 
 func _ready():
-	if "Blue" in Global.meteor_type and Global.meteor_type.size() == 1:
-		meteor_color = 1
-	if "Red" in Global.meteor_type and Global.meteor_type.size() == 1:
-		meteor_color = 0
-	if "Green" in Global.meteor_type and Global.meteor_type.size() == 1:
-		meteor_color = 2
-	if "Orange" in Global.meteor_type and Global.meteor_type.size() == 1:
-		meteor_color = 3
-	if "All" in Global.meteor_type and Global.meteor_type.size() == 1:
-		meteor_color = randi_range(0,3)
+	handle_colors()
 	
 	$Sprite2D.material.set_shader_parameter('outline_color', colors[meteor_color])
 	
@@ -54,22 +43,96 @@ func _process(delta):
 	position += Vector2(direction_x, direction_y) * speed * delta
 	rotation_degrees += rotation_speed * delta
 
-#when body is entered, send the signal "collision" to level
+
+func handle_colors():
+	var temp_color_solo = randi_range(1, 2)
+	var temp_color_duo = randi_range(1, 3)
+	if "Transparent" in Global.meteor_type and Global.meteor_type.size() == 1:
+		meteor_color = 4
+	if "Red" in Global.meteor_type and Global.meteor_type.size() == 1:
+		if temp_color_solo == 1:
+			meteor_color = 0
+		elif temp_color_solo == 2:
+			meteor_color = 4
+	elif "Blue" in Global.meteor_type and Global.meteor_type.size() == 1:
+		if temp_color_solo == 1:
+			meteor_color = 1
+		elif temp_color_solo == 2:
+			meteor_color = 4
+	elif "Green" in Global.meteor_type and Global.meteor_type.size() == 1:
+		if temp_color_solo == 1:
+			meteor_color = 2
+		elif temp_color_solo == 2:
+			meteor_color = 4
+	elif "Orange" in Global.meteor_type and Global.meteor_type.size() == 1:
+		if temp_color_solo == 1:
+			meteor_color = 3
+		elif temp_color_solo == 2:
+			meteor_color = 4
+	elif "All" in Global.meteor_type and Global.meteor_type.size() == 1:
+		if temp_color_solo == 1:
+			meteor_color = randi_range(0,4)
+	elif "Red" in Global.meteor_type and "Green" in Global.meteor_type and Global.meteor_type.size() == 2:
+		if temp_color_duo == 1:
+			meteor_color = 0
+		elif temp_color_duo == 2:
+			meteor_color = 2
+		elif temp_color_duo == 3:
+			meteor_color = 4
+	elif "Green" in Global.meteor_type and "Blue" in Global.meteor_type and Global.meteor_type.size() == 2:
+		if temp_color_duo == 1:
+			meteor_color = 1
+		elif temp_color_duo == 2:
+			meteor_color = 2
+		elif temp_color_duo == 3:
+			meteor_color = 4
+	elif "Blue" in Global.meteor_type and "Orange" in Global.meteor_type and Global.meteor_type.size() == 2:
+		if temp_color_duo == 1:
+			meteor_color = 1
+		elif temp_color_duo == 2:
+			meteor_color = 3
+		elif temp_color_duo == 3:
+			meteor_color = 4
+	elif "Orange" in Global.meteor_type and "Green" in Global.meteor_type and Global.meteor_type.size() == 2:
+		if temp_color_duo == 1:
+			meteor_color = 2
+		elif temp_color_duo == 2:
+			meteor_color = 3
+		elif temp_color_duo == 3:
+			meteor_color = 4
+	elif "Red" in Global.meteor_type and "Blue" in Global.meteor_type and Global.meteor_type.size() == 2:
+		if temp_color_duo == 1:
+			meteor_color = 0
+		elif temp_color_duo == 2:
+			meteor_color = 1
+		elif temp_color_duo == 3:
+			meteor_color = 4
+	elif "Red" in Global.meteor_type and "Orange" in Global.meteor_type and Global.meteor_type.size() == 2:
+		if temp_color_duo == 1:
+			meteor_color = 0
+		elif temp_color_duo == 2:
+			meteor_color = 3
+		elif temp_color_duo == 3:
+			meteor_color = 4
+
+
 func _on_body_entered(_body) -> void:
 	if Global.can_collide:
 		collision.emit()
-	_kill(self)
+	queue_free()
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.name == "Shockwave":
 		_kill(self)
 	if !area.is_in_group("laser"):
 		return
+	if $Sprite2D.material.get_shader_parameter("outline_color") == Color.TRANSPARENT:
+		_kill(area)
 	if area.color == Laser.Colors.Red and $Sprite2D.material.get_shader_parameter("outline_color") == Color.RED:
 		_kill(area)
 	elif area.color == Laser.Colors.Blue and $Sprite2D.material.get_shader_parameter("outline_color") == Color.BLUE:
 		_kill(area)
-	elif area.color == Laser.Colors.Orange and $Sprite2D.material.get_shader_parameter("outline_color") == Color.ORANGE:
+	elif area.color == Laser.Colors.Orange and $Sprite2D.material.get_shader_parameter("outline_color") == Color.DARK_GOLDENROD:
 		_kill(area)
 	elif area.color == Laser.Colors.Green and $Sprite2D.material.get_shader_parameter("outline_color") == Color.DARK_GREEN:
 		_kill(area)

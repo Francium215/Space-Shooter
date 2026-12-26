@@ -36,27 +36,37 @@ layout_mode = 2
 [node name="BlueMeteors" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1793524496]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "BlueMeteors"
+text = "Blue Meteors"
 
 [node name="RedMeteors" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=844888701]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "RedMeteors"
+text = "Red Meteors"
 
 [node name="GreenMeteors" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1528452267]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "GreenMeteors"
+text = "Green Meteors"
 
 [node name="OrangeMeteors" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=179934319]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "OrangeMeteors"
+text = "Orange Meteors"
 
 [node name="AllMeteors" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=754578728]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "AllMeteors"
+text = "All Meteors"
+
+[node name="NoColor" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=558418077]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "No Color"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=295394509]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Destroy 25 meteors to win"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1409781376]
 layout_mode = 2
@@ -64,31 +74,85 @@ layout_mode = 2
 [node name="TimerBlue" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=933697802]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "TimerBlue"
+text = "Timer Blue"
 
 [node name="TimerRed" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=564052275]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "TimerRed"
+text = "Timer Red"
 
 [node name="TimerGreen" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1505293591]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "TimerGreen"
+text = "Timer Green"
 
 [node name="TimerOrange" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=261898547]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "TimerOrange"
+text = "Timer Orange"
 
 [node name="TimerAll" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=430282474]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "TimerAll"
+text = "Timer All"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1956826628]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Survive 45 seconds to win"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=725945684]
+layout_mode = 2
+
+[node name="RedGreen" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1774746548]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Red Green"
+
+[node name="BlueRed" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1849836443]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Blue Red"
+
+[node name="GreenOrange" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1355039864]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Green Orange"
+
+[node name="OrangeBlue" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=106870019]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Orange Blue"
+
+[node name="GreenBlue" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1839802772]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Green Blue"
+
+[node name="RedOrange" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1504626269]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Red Orange"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1825484315]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Destroy 25 meteors to win"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/BlueMeteors" to="." method="_on_blue_meteors_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/RedMeteors" to="." method="_on_red_meteors_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/GreenMeteors" to="." method="_on_green_meteors_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/OrangeMeteors" to="." method="_on_orange_meteors_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/AllMeteors" to="." method="_on_all_meteors_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/NoColor" to="." method="_on_no_color_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/TimerBlue" to="." method="_on_timer_blue_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/TimerRed" to="." method="_on_timer_red_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/TimerGreen" to="." method="_on_timer_green_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/TimerOrange" to="." method="_on_timer_orange_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/TimerAll" to="." method="_on_timer_all_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer3/RedGreen" to="." method="_on_red_green_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer3/BlueRed" to="." method="_on_blue_red_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer3/GreenOrange" to="." method="_on_green_orange_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer3/OrangeBlue" to="." method="_on_orange_blue_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer3/GreenBlue" to="." method="_on_green_blue_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer3/RedOrange" to="." method="_on_red_orange_pressed"]

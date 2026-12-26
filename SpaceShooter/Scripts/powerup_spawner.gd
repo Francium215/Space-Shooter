@@ -24,14 +24,13 @@ func _process(delta: float) -> void:
 		current_time = 0
 
 func _spawn_object():
-	#var wanted_powerup = randi_range(1,amount_of_powerups)
-	#if wanted_powerup == 1:
-		#object_to_spawn = shield_powerup
-	#if wanted_powerup == 2:
-		#object_to_spawn = shoot_speed_powerup
-	#if wanted_powerup == 3:
-		#object_to_spawn = shockwave_powerup
-	object_to_spawn = shockwave_powerup
+	var wanted_powerup = randi_range(1,amount_of_powerups)
+	if wanted_powerup == 1:
+		object_to_spawn = shield_powerup
+	if wanted_powerup == 2:
+		object_to_spawn = shoot_speed_powerup
+	if wanted_powerup == 3:
+		object_to_spawn = shockwave_powerup
 	
 	# if there is no scene assigned yet
 	if object_to_spawn == null:

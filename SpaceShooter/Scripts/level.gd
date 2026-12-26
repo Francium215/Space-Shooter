@@ -6,15 +6,14 @@ var blue_laser: PackedScene = load("res://SpaceShooter/Scenes/Player/blue_laser.
 var green_laser: PackedScene = load("res://SpaceShooter/Scenes/Player/green_laser.tscn")
 var orange_laser: PackedScene = load("res://SpaceShooter/Scenes/Player/orange_laser.tscn")
 
-@export var broken_meteors_objective: int = 5
-var time_objective: int = 5
+var broken_meteors_objective: int = 25
 var health: int = 3
 
 func _process(_delta: float) -> void:
 	get_tree().call_group('ui', "update_meteors_broken")
 	if Global.broken_meteors >= broken_meteors_objective and Global.objective_type == "All Meteors Destroyed!":
 		objective_reached()
-	if Global.score >= time_objective and Global.objective_type == "You Survived!":
+	if Global.score >= Global.time_objective and Global.objective_type == "You Survived!":
 		objective_reached()
 
 func objective_reached():
